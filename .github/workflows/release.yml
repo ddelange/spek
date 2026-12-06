@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - run: brew install autoconf automake gettext pkgconf ffmpeg wxwidgets
+      - run: brew install autoconf automake gettext libtool pkgconf ffmpeg wxwidgets
 
       - run: ./dist/osx/bundle.sh
         env:
