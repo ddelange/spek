@@ -1,0 +1,25 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  macos-arm64:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: brew install autoconf automake gettext pkgconf ffmpeg wxwidgets
+
+      - run: ./dist/osx/bundle.sh
+        env:
+          CC: clang
+          CXX: clang++
+
+      - run: gh release create "$GITHUB_REF_NAME" dist/osx/Spek.dmg --title "Spek $GITHUB_REF_NAME (macOS arm64)" --notes "Upstream master with alexkay/spek#338 (FFmpeg 8+) and alexkay/spek#345 (Apple Silicon bundle), ad hoc signed, not notarized."
+        env:
+          GH_TOKEN: ${{ github.token }}
