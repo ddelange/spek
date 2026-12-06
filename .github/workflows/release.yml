@@ -20,6 +20,10 @@ jobs:
           CC: clang
           CXX: clang++
 
-      - run: gh release create "$GITHUB_REF_NAME" dist/osx/Spek.dmg --title "Spek $GITHUB_REF_NAME (macOS arm64)" --notes "Upstream master with alexkay/spek#338 (FFmpeg 8+) and alexkay/spek#345 (Apple Silicon bundle), ad hoc signed, not notarized."
+      # attach to the tag's release, creating it when it doesn't exist yet
+      - run: |
+          dmg="spek-${GITHUB_REF_NAME#v}-arm64.dmg"
+          mv dist/osx/Spek.dmg "$dmg"
+          gh release upload "$GITHUB_REF_NAME" "$dmg" || gh release create "$GITHUB_REF_NAME" "$dmg" --title "Spek ${GITHUB_REF_NAME#v}"
         env:
           GH_TOKEN: ${{ github.token }}
